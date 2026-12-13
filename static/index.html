@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReelIndex</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>REELINDEX — Liked Reels Search</h1>
+    <p class="muted">Search your liked Instagram Reels by memory, topic, or description with a similarity score cutoff.</p>
+    <p id="status" class="banner" role="status">Upload your JSON file and click <strong>Index Uploaded JSON</strong> to start searching.</p>
+
+    <details id="import" open>
+      <summary>Import JSON File &amp; How to get JSON file</summary>
+      <div class="panel">
+        <label for="file">Upload your Instagram JSON file (e.g. <code>liked_posts.json</code>)</label>
+        <div class="upload">
+          <input id="file" type="file" accept=".json">
+          <span class="muted">30MB per file • JSON</span>
+          <button id="index" type="button">Index Uploaded JSON</button>
+        </div>
+
+        <h2>How to get JSON file</h2>
+        <ol>
+          <li>Open Instagram → <strong>Profile</strong> → Menu (<code>≡</code>) → <strong>Accounts Center</strong>.</li>
+          <li>Go to <strong>Your information and permissions</strong> → <strong>Export your information</strong> → <strong>Create export</strong>.</li>
+          <li>Select your profile and choose <strong>Export to device</strong>.</li>
+          <li>Set <strong>Date range</strong> to <strong>All time</strong> and <strong>Format</strong> to <strong>JSON</strong> (optionally select only <strong>Likes</strong>).</li>
+          <li>Download and extract the ZIP archive, then upload your JSON file (such as <code>liked_posts.json</code>) above.</li>
+        </ol>
+      </div>
+    </details>
+
+    <form id="search">
+      <div class="row">
+        <input id="query" type="search" maxlength="200" placeholder="Account, caption, hashtag, or what you remember" required>
+        <button class="primary">Search</button>
+      </div>
+      <label class="cutoff" for="cutoff">
+        Minimum cosine similarity: <output id="cutoff-value">0.35</output>
+        <input id="cutoff" type="range" min="0" max="1" step="0.05" value="0.35">
+      </label>
+      <p class="muted">Higher means stricter. Exact word matches are always shown.</p>
+    </form>
+
+    <ul id="results"></ul>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
